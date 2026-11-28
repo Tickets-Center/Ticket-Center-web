@@ -29,6 +29,7 @@ const Assignments = lazy(
 const Assignment = lazy(() => import("./features/technician/pages/Assignment"));
 
 const AdminUsers = lazy(() => import("./features/admin/pages/Users"));
+const AdminAccess = lazy(() => import("./features/admin/pages/AccessControl"));
 
 export default function App() {
   return (
@@ -81,6 +82,7 @@ export default function App() {
         {/* Admin only */}
         <Route element={<ProtectedRoute roles={["admin"]} />}>
           <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/access" element={<AdminAccess />} />
         </Route>
 
         {/* Fallback */}

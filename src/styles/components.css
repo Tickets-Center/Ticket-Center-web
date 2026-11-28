@@ -2,9 +2,30 @@
 
 .page-title {
   margin: 0;
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
   color: var(--fg);
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .muted-text {
@@ -19,14 +40,41 @@
 }
 
 .success-text {
-  color: var(--success-text, #198754);
+  color: var(--success);
   font-weight: 700;
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+/* ── Callouts ────────────────────────────────────────────── */
+.callout {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  padding: 11px 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.callout-info {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--fg);
+}
+
+.callout-danger {
+  background: var(--danger-bg);
+  border-color: color-mix(in srgb, var(--danger) 24%, transparent);
+  color: var(--danger);
+}
+
+.callout-warning {
+  background: var(--warning-bg);
+  border-color: color-mix(in srgb, var(--warning) 28%, transparent);
+  color: var(--warning);
 }
 
 /* ── Avatars ─────────────────────────────────────────────── */
@@ -68,7 +116,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 3px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border: 3px solid var(--accent-soft);
   border-top-color: var(--accent);
   animation: page-loader-spin 0.8s linear infinite;
 }
@@ -81,42 +129,44 @@
 
 /* ── Home ────────────────────────────────────────────────── */
 .home-banner {
-  background: linear-gradient(
-    135deg,
-    var(--accent),
-    color-mix(in srgb, var(--accent) 70%, #ff4500)
-  );
+  background: var(--accent);
   border-radius: var(--radius);
   padding: 24px 28px;
-  color: #fff;
+  color: var(--accent-contrast);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
 .home-banner h2 {
   margin: 0;
-  font-weight: 800;
+  font-weight: 750;
   font-size: 1.3rem;
+  letter-spacing: -0.01em;
 }
 
 .home-banner p {
   margin: 4px 0 0;
-  opacity: 0.9;
+  opacity: 0.82;
   font-size: 0.9rem;
 }
 
 .home-banner-action {
-  background: #fff;
+  background: var(--surface);
   color: var(--accent);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 9px 20px;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.home-banner-action:hover {
+  background: var(--accent-soft);
 }
 
 .ticket-list {
@@ -129,16 +179,19 @@
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  padding: 14px 18px;
+  padding: 16px 18px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  transition: box-shadow 0.2s;
+  gap: 16px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .ticket-card:hover {
-  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--card-border));
+  box-shadow: var(--shadow-sm);
 }
 
 .ticket-card-main {
@@ -160,8 +213,8 @@
 }
 
 .ticket-card-title {
-  margin: 6px 0 0;
-  font-weight: 600;
+  margin: 7px 0 0;
+  font-weight: 650;
   font-size: 0.98rem;
   white-space: nowrap;
   overflow: hidden;
@@ -170,7 +223,7 @@
 
 .ticket-card-description {
   margin: 4px 0 0;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   color: var(--muted);
   overflow: hidden;
   display: -webkit-box;
@@ -190,10 +243,10 @@
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  padding: 16px 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .info-card h3 {
@@ -208,11 +261,11 @@
 
 .info-card-label {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--muted);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
 }
 
 .info-card-date {
@@ -266,9 +319,9 @@
 .readonly-field {
   min-height: 72px;
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
-  background: var(--bg);
+  background: var(--surface-muted);
   color: var(--fg);
   line-height: 1.6;
 }
@@ -326,17 +379,17 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border-radius: var(--radius);
+  border-radius: 20px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   font-weight: 600;
-  font-size: 0.88rem;
-  box-shadow: var(--shadow);
+  font-size: 0.85rem;
 }
 
 .leader-tag {
-  background: var(--success);
-  color: #1a2600;
+  background: var(--success-bg);
+  border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+  color: var(--success);
   margin-top: 10px;
 }
 
@@ -348,4 +401,77 @@
   font-weight: 700;
   padding: 0;
   line-height: 1;
+}
+
+/* ── Notifications ───────────────────────────────────────── */
+.toast {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  animation: toast-in 0.2s ease both;
+}
+
+.toast-success {
+  border-left: 4px solid var(--success);
+}
+
+.toast-success > svg {
+  color: var(--success);
+}
+
+.toast-error {
+  border-left: 4px solid var(--danger);
+}
+
+.toast-error > svg {
+  color: var(--danger);
+}
+
+.toast-message {
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.toast-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 5px;
+}
+
+.toast-close:hover {
+  background: var(--glass);
+  color: var(--fg);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .toast {
+    top: 76px;
+    right: 16px;
+  }
 }

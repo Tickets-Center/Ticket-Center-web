@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {      
-  faChartLine,   
-  faGear, 
+import {
   faBars,
   faBell,
   faCheck,
@@ -12,6 +10,7 @@ import {
   faHouse,
   faMoon,
   faRightFromBracket,
+  faShieldHalved,
   faSun,
   faTicket,
   faTimes,
@@ -56,6 +55,12 @@ const NAV_LINKS = [
   },
   { to: "/createTicket", icon: faTicket, label: "New Ticket" },
   { to: "/admin/users", icon: faUsersGear, label: "Users", adminOnly: true },
+  {
+    to: "/admin/access",
+    icon: faShieldHalved,
+    label: "Access Control",
+    adminOnly: true,
+  },
 ];
 
 export default function Navbar() {
@@ -306,13 +311,23 @@ export default function Navbar() {
                     )}
 
                     {isAdmin && (
-                      <Link
-                        to="/admin/users"
-                        className="dropdown-item"
-                        onClick={close}
-                      >
-                        <FontAwesomeIcon icon={faUsersGear} /> User Management
-                      </Link>
+                      <>
+                        <Link
+                          to="/admin/users"
+                          className="dropdown-item"
+                          onClick={close}
+                        >
+                          <FontAwesomeIcon icon={faUsersGear} /> User Management
+                        </Link>
+                        <Link
+                          to="/admin/access"
+                          className="dropdown-item"
+                          onClick={close}
+                        >
+                          <FontAwesomeIcon icon={faShieldHalved} /> Roles &
+                          Permissions
+                        </Link>
+                      </>
                     )}
 
                     <button

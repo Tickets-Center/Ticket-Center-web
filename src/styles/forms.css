@@ -1,31 +1,41 @@
 /* Shared form controls and cards */
 
 .input,
-.textarea {
+.textarea,
+select.input {
   width: 100%;
-  padding: 11px 14px;
-  border-radius: 10px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--fg);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
 }
 
 .input::placeholder,
 .textarea::placeholder {
-  color: var(--muted);
+  color: var(--subtle);
 }
 
 .input:focus,
-.textarea:focus {
+.textarea:focus,
+select.input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: var(--focus-ring);
+}
+
+.input:disabled {
+  background: var(--surface-muted);
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 .textarea {
@@ -39,16 +49,11 @@
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: box-shadow 0.2s ease;
-}
-
-.form-card:hover {
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .appointment-form {
@@ -65,24 +70,25 @@
 
 .btn-submit {
   padding: 11px 18px;
-  border-radius: 10px;
-  border: none;
-  background: var(--success);
-  color: #1a2600;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 650;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   transition:
-    transform 0.18s ease,
-    opacity 0.18s ease;
+    background-color 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .btn-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .btn-submit:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -91,7 +97,7 @@
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 20px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
   max-width: 520px;
   display: flex;
   flex-direction: column;
@@ -111,4 +117,42 @@
 
 .consultation-actions .btn {
   flex: 1;
+}
+
+/* ── Editor field helpers ───────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  color: var(--fg);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon .input {
+  padding-left: 38px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.82rem;
+  pointer-events: none;
 }

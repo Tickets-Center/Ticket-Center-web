@@ -33,7 +33,7 @@ export function useAdminUsers() {
   const roles = data?.roles ?? [];
 
   const updateRole = async (userId, role) => {
-    const response = await adminApi.updateRole(userId, role);
+    const response = await adminApi.updateUserRole(userId, role);
     const updated = withRole(response?.user ?? response ?? { id: userId, role });
 
     setData((previous) =>

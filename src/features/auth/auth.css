@@ -53,7 +53,7 @@
   font-size: 16px;
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--fg);
 }
 
@@ -65,7 +65,7 @@
 
 .login-btn {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   font-size: 18px;
   font-weight: 700;
   border: none;
@@ -86,8 +86,8 @@
 
 .signup-btn {
   display: block;
-  background: var(--success);
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 16px;
   border: none;
   padding: 12px;
@@ -96,6 +96,10 @@
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+}
+
+.signup-btn:hover {
+  background: var(--accent-hover);
 }
 
 .forgot {
