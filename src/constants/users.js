@@ -1,9 +1,9 @@
 export const ROLE_COLORS = {
-  admin: { bg: "#0b1f3a", label: "Admin" },
-  manager: { bg: "#1d4ed8", label: "Manager" },
-  technician: { bg: "#0f766e", label: "Technician" },
-  employee: { bg: "#475569", label: "Employee" },
-  default: { bg: "#64748b", label: "Default" },
+  admin: { bg: "#7c3aed", label: "Admin" },
+  manager: { bg: "#0d6efd", label: "Manager" },
+  technician: { bg: "#fd7e14", label: "Technician" },
+  employee: { bg: "#6c757d", label: "Employee" },
+  default: { bg: "#343a40", label: "Default" },
 };
 
 export function getRoleMeta(role) {

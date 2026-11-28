@@ -1,9 +1,9 @@
 export const TICKET_STATUS = {
-  open: { label: "Open", color: "#475569" },
-  assigned: { label: "Assigned", color: "#1d4ed8" },
-  in_progress: { label: "In Progress", color: "#b45309" },
-  resolved: { label: "Resolved", color: "#15803d" },
-  closed: { label: "Closed", color: "#334155" },
+  open: { label: "Open", color: "#6c757d" },
+  assigned: { label: "Assigned", color: "#0d6efd" },
+  in_progress: { label: "In Progress", color: "#fd7e14" },
+  resolved: { label: "Resolved", color: "#198754" },
+  closed: { label: "Closed", color: "#343a40" },
 };
 
 export const TICKET_STATUS_FILTERS = [
@@ -16,10 +16,10 @@ export const TICKET_STATUS_FILTERS = [
 ];
 
 export const TICKET_PRIORITY = {
-  low: { label: "Low", color: "#475569" },
-  normal: { label: "Normal", color: "#1d4ed8" },
-  high: { label: "High", color: "#b45309" },
-  critical: { label: "Critical", color: "#b91c1c" },
+  low: { label: "Low", color: "#6c757d" },
+  normal: { label: "Normal", color: "#0d6efd" },
+  high: { label: "High", color: "#fd7e14" },
+  critical: { label: "Critical", color: "#dc3545" },
 };
 
 export const TICKET_PRIORITY_OPTIONS = [
@@ -37,7 +37,7 @@ export const TICKET_PRIORITY_ORDER = {
 };
 
 export function getStatusMeta(status) {
-  return TICKET_STATUS[status] || { label: status || "Unknown", color: "#64748b" };
+  return TICKET_STATUS[status] || { label: status || "Unknown", color: "#6c757d" };
 }
 
 export function getPriorityMeta(priority) {

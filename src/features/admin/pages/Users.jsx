@@ -1,11 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useMemo, useState } from "react";
 
 import Navbar from "../../../components/layout/Navbar";
-import AdminTabs from "../components/AdminTabs";
-import ConfirmDialog from "../../../components/ui/ConfirmDialog";
 import PageLoader from "../../../components/ui/PageLoader";
-import Toast from "../../../components/ui/Toast";
 import { ROLE_COLORS, getRoleMeta } from "../../../constants/users";
 import { pluralize } from "../../../lib/format";
 import "../../../styles/admin.css";
@@ -59,28 +55,48 @@ function RoleSelect({ userId, currentRole, roles, onChange }) {
   );
 }
 
+function DeleteModal({ user, onConfirm, onClose, loading, error }) {
+  return (
+    <div className="modal-backdrop">
+      <div className="modal-card">
+        <h3>Delete User</h3>
+        <p>
+          Are you sure you want to delete <strong>{user.name}</strong>? This
+          cannot be undone.
+        </p>
+        {error && <p className="error-message">{error}</p>}
+        <div className="modal-actions">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={onClose}
+            disabled={loading}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={onConfirm}
+            disabled={loading}
+          >
+            {loading ? "Deleting…" : "Delete"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function AdminUsers() {
   const { users, roles, loading, error, updateRole, removeUser } =
     useAdminUsers();
-  const [searchParams] = useSearchParams();
 
   const [search, setSearch] = useState("");
-  const [filterRole, setFilterRole] = useState(
-    () => searchParams.get("role") || "all",
-  );
+  const [filterRole, setFilterRole] = useState("all");
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-  const [notice, setNotice] = useState(null);
-
-  useEffect(() => {
-    if (!notice) return undefined;
-
-    const timer = setTimeout(() => setNotice(null), 4500);
-    return () => clearTimeout(timer);
-  }, [notice]);
-
-  const notify = (type, message) => setNotice({ type, message });
 
   const filtered = useMemo(() => {
     const query = search.toLowerCase();
@@ -109,10 +125,8 @@ export default function AdminUsers() {
     setDeleting(true);
     setDeleteError("");
     try {
-      const name = deleteTarget.name;
       await removeUser(deleteTarget.id);
       setDeleteTarget(null);
-      notify("success", `User “${name}” deleted successfully.`);
     } catch (err) {
       setDeleteError(err.message || "Delete failed.");
     } finally {
@@ -120,34 +134,16 @@ export default function AdminUsers() {
     }
   };
 
-  const handleRoleChange = async (userId, role) => {
-    await updateRole(userId, role);
-    notify("success", "User role updated successfully.");
-  };
-
   return (
     <>
       <Navbar />
-      <div className="route-container admin-page">
-        <header className="admin-header page-header">
-          <div>
-            <h1 className="page-title">User management</h1>
-            <p className="page-subtitle">
-              {users.length} total {pluralize(users.length, "user")} · assign
-              roles and keep accounts up to date.
-            </p>
-          </div>
+      <div className="route-container">
+        <header className="admin-header">
+          <h1>User Management</h1>
+          <p>
+            {users.length} total {pluralize(users.length, "user")}
+          </p>
         </header>
-
-        <AdminTabs />
-
-        {notice && (
-          <Toast
-            type={notice.type}
-            message={notice.message}
-            onClose={() => setNotice(null)}
-          />
-        )}
 
         {users.length > 0 && (
           <div className="admin-stats">
@@ -238,7 +234,7 @@ export default function AdminUsers() {
                           userId={user.id}
                           currentRole={user.role}
                           roles={availableRoles}
-                          onChange={handleRoleChange}
+                          onChange={updateRole}
                         />
                       </td>
                       <td>
@@ -325,19 +321,13 @@ export default function AdminUsers() {
       </div>
 
       {deleteTarget && (
-        <ConfirmDialog
-          title="Delete user"
-          confirmLabel="Delete user"
-          loading={deleting}
-          error={deleteError}
+        <DeleteModal
+          user={deleteTarget}
           onConfirm={confirmDelete}
           onClose={() => setDeleteTarget(null)}
-        >
-          <p>
-            Are you sure you want to delete <strong>{deleteTarget.name}</strong>?
-            This cannot be undone.
-          </p>
-        </ConfirmDialog>
+          loading={deleting}
+          error={deleteError}
+        />
       )}
     </>
   );

@@ -29,14 +29,14 @@
 .filter-chip.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-contrast);
+  color: #fff;
 }
 
 .table-wrapper {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow);
   overflow-x: auto;
 }
 
@@ -55,11 +55,10 @@
 }
 
 .table-wrapper th {
-  background: var(--surface-muted);
-  font-size: 0.76rem;
-  font-weight: 700;
+  background: var(--glass);
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.5px;
   color: var(--muted);
 }
 
@@ -114,7 +113,7 @@
 .pagination-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-contrast);
+  color: #fff;
 }
 
 .pagination-btn:disabled {
